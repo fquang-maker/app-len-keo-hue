@@ -99,6 +99,7 @@ input,select{width:100%;font:inherit;padding:14px;border:2px solid var(--line);b
 <!-- QUÁN -->
 <section id="view-quan">
 <h2>Quán hợp gu ở Huế</h2>
+<p class="small" style="margin:-4px 0 8px">Quán thật tại Huế, thông tin và giá chỉ để tham khảo, có thể thay đổi.</p>
 <div class="chips" id="guChips"></div>
 <div id="quanList"></div>
 </section>
@@ -140,14 +141,30 @@ const fmt=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
 const MEMBERS=['Quang','Minh','Tuấn','Hải','Linh','Hương'];
 const AVAC=['#dc2626','#ea580c','#16a34a','#0284c7','#9333ea','#db2777'];
 const QUAN=[
-{id:1,name:'Bờ Sông Quán',gu:'Nhậu bình dân',area:'Ven sông Hương',price:150000,score:4.8,dish:'Cá lăng nướng · mực một nắng · bia hơi',em:'🐟',s:['🍺','🦑','🌶️'],g:'linear-gradient(130deg,#0ea5e9,#0369a1 60%,#f59e0b)'},
-{id:2,name:'Vỹ Dạ Xanh',gu:'Sân vườn',area:'Vỹ Dạ',price:180000,score:4.7,dish:'Gà thả vườn · lẩu gà lá é · rau vườn',em:'🍗',s:['🌿','🍲','🍺'],g:'linear-gradient(130deg,#22c55e,#15803d 60%,#eab308)'},
-{id:3,name:'Biển Nhớ',gu:'Hải sản',area:'An Cựu',price:250000,score:4.9,dish:'Tôm hùm baby · hàu nướng mỡ hành · ghẹ hấp',em:'🦐',s:['🦪','🦀','🍋'],g:'linear-gradient(130deg,#06b6d4,#155e75 60%,#fb923c)'},
-{id:4,name:'Lẩu Cua Đồng 89',gu:'Lẩu',area:'Phú Hội',price:160000,score:4.6,dish:'Lẩu cua đồng · bắp bò · chả cua Huế',em:'🍲',s:['🦀','🌶️','🥬'],g:'linear-gradient(130deg,#f97316,#b91c1c 65%,#7c2d12)'},
-{id:5,name:'Nướng Than Hồng',gu:'Nướng',area:'Trường An',price:200000,score:4.7,dish:'Ba chỉ nướng · sườn cay · bạch tuộc nướng',em:'🍖',s:['🔥','🐙','🍺'],g:'linear-gradient(130deg,#ef4444,#7f1d1d 60%,#f59e0b)'},
-{id:6,name:'Hương Ngự Quán',gu:'Món Huế',area:'Kim Long',price:170000,score:4.8,dish:'Bánh khoái · nem lụi · bún bò giò heo',em:'🍜',s:['🥟','🌶️','🍢'],g:'linear-gradient(130deg,#a855f7,#6b21a8 60%,#ec4899)'},
-{id:7,name:'Ốc Đêm Bến Ngự',gu:'Nhậu bình dân',area:'Bến Ngự',price:120000,score:4.5,dish:'Ốc hương xào bơ · càng ghẹ rang muối',em:'🐚',s:['🌙','🍺','🧄'],g:'linear-gradient(130deg,#312e81,#1e3a8a 60%,#f97316)'},
-{id:8,name:'Chòi Lá Thủy Biều',gu:'Sân vườn',area:'Thủy Biều',price:190000,score:4.6,dish:'Cá tràu um chuối · vả trộn tôm thịt',em:'🏡',s:['🐠','🍌','🌿'],g:'linear-gradient(130deg,#65a30d,#365314 60%,#facc15)'}
+{id:1,name:'Tà Vẹt',gu:'Nhậu bình dân',area:'11 Võ Thị Sáu, phố Tây',price:'giá trung bình',dish:'Quán nhậu phố Tây, đông khách trong và ngoài nước',em:'🍺',s:['🌙','🍢','🎶'],g:'linear-gradient(130deg,#f59e0b,#b45309 60%,#7c2d12)'},
+{id:2,name:'Đèn Dầu',gu:'Bia tươi',area:'23-27 Võ Thị Sáu, phố Tây',price:'giá trung bình',dish:'Bia và món nhậu ngay phố Tây',em:'🏮',s:['🍺','🍗','🌙'],g:'linear-gradient(130deg,#dc2626,#7f1d1d 60%,#f59e0b)'},
+{id:3,name:'NHẬU QUÁN – Nướng & Bia Tươi',gu:'Bia tươi',area:'48E Chu Văn An',price:'giá trung bình',dish:'Món nướng, món nhâm nhi, bia tươi',em:'🍻',s:['🔥','🍖','🍺'],g:'linear-gradient(130deg,#ea580c,#9a3412 60%,#facc15)'},
+{id:4,name:'Imperial Craft Bia',gu:'Bia tươi',area:'21 Ngô Gia Tự',price:'giá trung bình',dish:'Bia thủ công, pizza, burger, sườn nướng',em:'🍺',s:['🍕','🍔','🌾'],g:'linear-gradient(130deg,#92400e,#451a03 60%,#f59e0b)'},
+{id:5,name:'Lẩu Cua Hương Thơm',gu:'Lẩu',area:'48 Tố Hữu',price:'giá bình dân',dish:'Lẩu cua, cua rang me, cua rang muối',em:'🦀',s:['🍲','🌶️','🍺'],g:'linear-gradient(130deg,#f97316,#b91c1c 65%,#7c2d12)'},
+{id:6,name:'Lẩu cua Bà Chanh',gu:'Hải sản',area:'9 Trường Chinh',price:'giá phải chăng',dish:'Lẩu cua, tôm rang me, sò huyết nướng',em:'🦐',s:['🦀','🐚','🍲'],g:'linear-gradient(130deg,#06b6d4,#155e75 60%,#fb923c)'},
+{id:7,name:'Kim Crawfish',gu:'Hải sản',area:'13/64 Nguyễn Công Trứ',price:'giá hợp lý',dish:'Hải sản & nướng Hàn Quốc, lẩu hải sản, lẩu mực chanh dây',em:'🦞',s:['🦑','🔥','🍋'],g:'linear-gradient(130deg,#0891b2,#164e63 60%,#f97316)'},
+{id:8,name:'Quán 888 – Hải Sản Tươi Sống',gu:'Hải sản',area:'271 Huỳnh Thúc Kháng',price:'giá trung bình',dish:'Hải sản tươi sống',em:'🦀',s:['🦐','🦪','🐟'],g:'linear-gradient(130deg,#0ea5e9,#0369a1 60%,#22c55e)'},
+{id:9,name:'Quán 78',gu:'Hải sản',area:'78 Triệu Quang Phục, ven sông Ngự Hà',price:'giá bình dân',dish:'Ốc, vẹm, trìa, sò, tôm, cua, mực và các món lẩu',em:'🐚',s:['🦪','🦐','🌿'],g:'linear-gradient(130deg,#14b8a6,#134e4a 60%,#f59e0b)'},
+{id:10,name:'Mộc BBQ',gu:'Nướng',area:'8 Điềm Phùng Thị',price:'món 45-168k tham khảo',dish:'Nướng tại bàn, lẩu, mẹt hải sản sốt Thái',em:'🍖',s:['🔥','🦪','🥬'],g:'linear-gradient(130deg,#ef4444,#7f1d1d 60%,#f59e0b)'},
+{id:11,name:'Yaki Yum',gu:'Nướng',area:'59 Bến Nghé',price:'buffet, giá tham khảo',dish:'Buffet nướng và sushi',em:'🍣',s:['🔥','🍤','🥩'],g:'linear-gradient(130deg,#db2777,#831843 60%,#f59e0b)'},
+{id:12,name:'Bún bò Mệ Kéo',gu:'Món Huế',area:'20 Bạch Đằng',price:'giá bình dân',dish:'Bún bò Huế truyền thống, thường bán buổi sáng',em:'🍜',s:['🌶️','🥩','🌿'],g:'linear-gradient(130deg,#a855f7,#6b21a8 60%,#ec4899)'},
+{id:13,name:'Cơm hến Hoa Đông',gu:'Món Huế',area:'64 kiệt 7 Ưng Bình, Vỹ Dạ',price:'15-20k/phần tham khảo',dish:'Cơm hến, bún hến',em:'🍚',s:['🐚','🌶️','🥜'],g:'linear-gradient(130deg,#65a30d,#365314 60%,#facc15)'},
+{id:14,name:'Quán Hạnh',gu:'Món Huế',area:'11-15 Phó Đức Chính',price:'50-60k/phần tham khảo',dish:'Bánh khoái, nem lụi',em:'🥟',s:['🍢','🌶️','🥬'],g:'linear-gradient(130deg,#f59e0b,#92400e 60%,#dc2626)'},
+{id:15,name:'Bánh khoái Lạc Thiện',gu:'Món Huế',area:'6 Đinh Tiên Hoàng, gần Thượng Tứ',price:'25-30k/chiếc tham khảo',dish:'Bánh khoái tôm thịt, nước lèo đậu phộng',em:'🍤',s:['🥟','🥜','🌿'],g:'linear-gradient(130deg,#fb923c,#9a3412 60%,#a855f7)'},
+{id:16,name:'Bánh bèo nậm lọc Bà Đỏ',gu:'Món Huế',area:'8 Nguyễn Bỉnh Khiêm',price:'khoảng 70k/phần tham khảo',dish:'Bánh bèo, bánh nậm, bánh lọc',em:'🍥',s:['🦐','🌶️','🍃'],g:'linear-gradient(130deg,#ec4899,#9d174d 60%,#f59e0b)'},
+{id:17,name:'Chè Mợ Tôn Đích',gu:'Chè',area:'Đinh Tiên Hoàng',price:'giá bình dân',dish:'Chè Huế các loại',em:'🍧',s:['🥥','🫘','🧊'],g:'linear-gradient(130deg,#38bdf8,#0369a1 60%,#ec4899)'},
+{id:18,name:'Cơm chay Liên Hoa',gu:'Chay',area:'3 Lê Quý Đôn',price:'15-55k/món tham khảo',dish:'Bánh lọc chay, vả trộn chay, cơm sen',em:'🥗',s:['🪷','🍚','🌿'],g:'linear-gradient(130deg,#22c55e,#15803d 60%,#a3e635)'},
+{id:19,name:'Quán chay Thanh Liễu',gu:'Chay',area:'50 Nguyễn Công Trứ',price:'15-45k tham khảo',dish:'Cơm chay bình dân đúng vị Huế',em:'🍱',s:['🥬','🍄','🍚'],g:'linear-gradient(130deg,#16a34a,#14532d 60%,#facc15)'},
+{id:20,name:'Không Gian Xưa',gu:'Sân vườn',area:'98 Minh Mạng (có thêm cơ sở)',price:'giá trung bình',dish:'Ẩm thực Huế trong nhà rường, sân vườn rộng',em:'🏡',s:['🌳','🍲','🏮'],g:'linear-gradient(130deg,#78716c,#44403c 60%,#65a30d)'},
+{id:21,name:'Vỹ Dạ Xưa',gu:'Sân vườn',area:'131 Nguyễn Sinh Cung',price:'giá trung bình',dish:'Nhà vườn ven sông, ẩm thực dân gian và cung đình',em:'🌿',s:['🏡','🍲','☕'],g:'linear-gradient(130deg,#059669,#064e3b 60%,#facc15)'},
+{id:22,name:'Tịnh Gia Viên',gu:'Sân vườn',area:'7 kiệt 28 Lê Thánh Tôn',price:'280-400k/phần tham khảo',dish:'Ẩm thực cung đình, sân vườn yên tĩnh, nên đặt trước',em:'👑',s:['🏮','🍵','🌸'],g:'linear-gradient(130deg,#9333ea,#581c87 60%,#f59e0b)'},
+{id:23,name:'Vị Huế Restaurant & Café',gu:'Gia đình',area:'61 Võ Thị Sáu',price:'giá trung bình',dish:'Ẩm thực Huế truyền thống phong cách hiện đại, có cà phê',em:'🍽️',s:['☕','🍜','🌶️'],g:'linear-gradient(130deg,#0d9488,#134e4a 60%,#fb923c)'},
+{id:24,name:'Nhà vườn Ý Thảo',gu:'Gia đình',area:'3 Thạch Hãn, trong Hoàng thành',price:'giá trung bình',dish:'Ẩm thực cung đình trong nhà vườn cổ',em:'🌸',s:['🏡','🍵','🍽️'],g:'linear-gradient(130deg,#db2777,#831843 60%,#65a30d)'}
 ];
 const MENU=[
 {id:1,name:'Lẩu cua đồng bắp bò',price:320000,em:'🍲',bg:'#ffedd5'},
@@ -163,11 +180,11 @@ const MENU=[
 {id:11,name:'Bia Huda (lon)',price:18000,em:'🍺',bg:'#fef9c3'},
 {id:12,name:'Nước ngọt / trà đá',price:15000,em:'🥤',bg:'#cffafe'}
 ];
-let S=JSON.parse(localStorage.getItem('lenkeo-v1')||'null')||{keos:[],hist:[
-{name:'Sinh nhật Minh',when:'20/12/2026',quan:'Biển Nhớ',total:1480000,people:6},
-{name:'Họp lớp mini',when:'13/12/2026',quan:'Vỹ Dạ Xanh',total:960000,people:5}]};
+let S=JSON.parse(localStorage.getItem('lenkeo-v2')||'null')||{keos:[],hist:[
+{name:'Sinh nhật Minh',when:'20/12/2026',quan:'Kim Crawfish',total:1480000,people:6},
+{name:'Họp lớp mini',when:'13/12/2026',quan:'Vỹ Dạ Xưa',total:960000,people:5}]};
 let gu='Tất cả', curKeo=null, voter='Quang', pickMembers=new Set(MEMBERS);
-function save(){localStorage.setItem('lenkeo-v1',JSON.stringify(S))}
+function save(){localStorage.setItem('lenkeo-v2',JSON.stringify(S))}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 function go(v){['quan','keo','hist'].forEach(x=>{$('view-'+x).classList.toggle('hidden',x!==v);$('nav-'+x).classList.toggle('on',x===v)});window.scrollTo(0,0);if(v==='keo')renderKeoHome();if(v==='hist')renderHist()}
 
@@ -178,9 +195,9 @@ function renderQuan(){
  $('quanList').innerHTML=QUAN.filter(q=>gu==='Tất cả'||q.gu===gu).map(q=>`
  <div class="card"><div class="art" style="background:${q.g}">
  <span class="s1">${q.s[0]}</span><span class="s2">${q.s[1]}</span><span class="s3">${q.s[2]}</span>
- <span class="big">${q.em}</span><span class="badge">${q.gu} · ${q.area}</span><span class="score">★ ${q.score}</span></div>
+ <span class="big">${q.em}</span><span class="badge">${q.gu}</span><span class="score">${q.price}</span></div>
  <div class="body"><p class="name">${q.name}</p>
- <p class="meta">📍 ${q.area}, Huế · khoảng ${fmt(q.price)}/người</p>
+ <p class="meta">📍 ${q.area}, Huế · ${q.price}</p>
  <p class="dish">⭐ ${q.dish}</p>
  <button class="btn" style="width:100%" onclick="proposeFromQuan(${q.id})">Đề xuất quán này 🍻</button>
  </div></div>`).join('');
@@ -269,9 +286,9 @@ function renderDetail(){
   <h2>Bỏ phiếu (${k.props.reduce((s,p)=>s+p.votes.length,0)}/${k.members.length})</h2>`;
   h+=k.props.length?[...k.props].sort((a,b)=>b.votes.length-a.votes.length).map(p=>{const q=quan(p.qid);return `
    <div class="card"><div class="art" style="background:${q.g};height:96px"><span class="big" style="font-size:56px">${q.em}</span>
-   <span class="badge">${q.gu} · ${q.area}</span><span class="score">${p.votes.length} phiếu</span></div>
+   <span class="badge">${q.gu}</span><span class="score">${p.votes.length} phiếu</span></div>
    <div class="prop"><p class="name" style="font-size:20px">${q.name}</p>
-   <p class="meta">${voter===p.by?'Bạn':p.by} đề xuất · khoảng ${fmt(q.price)}/người</p>
+   <p class="meta">${voter===p.by?'Bạn':p.by} đề xuất · ${q.price}</p>
    <div class="bar"><i style="width:${p.votes.length/maxV*100}%"></i></div>
    <p class="voters">${p.votes.length?'🗳️ '+p.votes.join(', '):'Chưa có phiếu'}</p>
    <button class="${p.votes.includes(voter)?'btnOk':'btn'}" style="width:100%" onclick="vote(${q.id})">${p.votes.includes(voter)?'✅ '+voter+' đã chọn quán này':'👍 '+voter+' chọn quán này'}</button>
@@ -282,7 +299,7 @@ function renderDetail(){
  if(k.step>=2){
   const q=quan(k.chosen);
   h+=`<div class="card"><div class="art" style="background:${q.g};height:110px"><span class="big" style="font-size:62px">${q.em}</span>
-  <span class="badge">📍 ${q.area}, Huế</span><span class="score">★ ${q.score}</span></div>
+  <span class="badge">📍 ${q.area}, Huế</span><span class="score">${q.price}</span></div>
   <div class="body"><p class="name">${q.name}</p><p class="dish">⭐ ${q.dish}</p></div></div>`;
  }
  if(k.step===2){
