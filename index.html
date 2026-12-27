@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lên kèo Huế</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#fff7ed;--ink:#292524;--mut:#78716c;--acc:#ea580c;--acc2:#dc2626;--ok:#16a34a;--card:#fff;--line:#fed7aa}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:18px}
+.wrap{max-width:480px;margin:0 auto;padding:0 14px 96px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(120deg,#7c2d12,#dc2626 55%,#f59e0b);color:#fff;padding:16px 14px 12px;border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(220,38,38,.35)}
+header .in{max-width:480px;margin:0 auto}
+h1{margin:0;font-size:30px;letter-spacing:.3px}
+.sub{opacity:.92;font-size:15px;margin-top:2px}
+.demo{font-size:12px;opacity:.85;margin-top:4px}
+h2{font-size:22px;margin:20px 0 10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-size:16px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:0 0 16px;box-shadow:0 4px 14px rgba(124,45,18,.08)}
+.art{height:150px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.art .big{font-size:84px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));animation:bob 3s ease-in-out infinite}
+.art .s1,.art .s2,.art .s3{position:absolute;font-size:34px;opacity:.95}
+.art .s1{left:26px;top:18px;transform:rotate(-12deg)}
+.art .s2{right:30px;top:26px;transform:rotate(10deg)}
+.art .s3{right:64px;bottom:14px;font-size:26px}
+.art:after{content:"";position:absolute;inset:auto 0 0;height:44px;background:linear-gradient(transparent,rgba(0,0,0,.28))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.badge{position:absolute;left:12px;bottom:10px;z-index:2;background:rgba(0,0,0,.55);color:#fff;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.score{position:absolute;right:12px;bottom:10px;z-index:2;background:#facc15;color:#713f12;padding:4px 12px;border-radius:999px;font-size:15px;font-weight:800}
+.body{padding:14px 16px 16px}
+.name{font-size:22px;font-weight:800;margin:0}
+.meta{color:var(--mut);font-size:15px;margin:4px 0}
+.dish{font-size:16px;margin:6px 0 12px}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+button{font:inherit;cursor:pointer;border:none;border-radius:16px;padding:15px 14px;font-weight:800;font-size:17px;min-height:56px}
+.btn{background:linear-gradient(120deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 5px 14px rgba(234,88,12,.35)}
+.btn2{background:#ffedd5;color:#9a3412}
+.btnOk{background:var(--ok);color:#fff}
+.btnGhost{background:#fff;border:2px solid var(--line);color:var(--ink)}
+button:active{transform:scale(.98)}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:6}
+nav .in{max-width:480px;margin:0 auto;display:flex}
+nav button{flex:1;background:none;border-radius:0;padding:10px 4px 12px;font-size:15px;color:var(--mut);min-height:64px}
+nav button .ic{display:block;font-size:26px}
+nav button.on{color:var(--acc2)}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select{width:100%;font:inherit;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff;min-height:56px}
+.mem{display:flex;flex-wrap:wrap;gap:8px}
+.mem button{flex:0 0 auto;min-height:48px;padding:10px 18px;border-radius:999px;background:#fff;border:2px solid var(--line)}
+.mem button.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.step{display:flex;gap:6px;margin:14px 0}
+.step div{flex:1;text-align:center;padding:10px 2px;border-radius:12px;background:#ffedd5;color:#9a3412;font-weight:800;font-size:14px}
+.step div.on{background:var(--acc);color:#fff}
+.step div.done{background:#bbf7d0;color:#14532d}
+.prop{padding:14px 16px}
+.bar{height:16px;background:#ffedd5;border-radius:999px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#dc2626);border-radius:999px;transition:width .4s}
+.voters{font-size:14px;color:var(--mut)}
+.menuItem{display:flex;gap:12px;align-items:center;padding:12px 14px}
+.menuItem .em{font-size:44px;width:64px;height:64px;flex:0 0 64px;display:flex;align-items:center;justify-content:center;border-radius:16px}
+.menuItem .inf{flex:1;min-width:0}
+.menuItem .nm{font-weight:800;font-size:17px}
+.menuItem .pr{color:var(--acc2);font-weight:800}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:46px;height:46px;min-height:46px;padding:0;border-radius:14px;background:#ffedd5;color:#9a3412;font-size:24px}
+.qty b{min-width:26px;text-align:center;font-size:19px}
+.total{font-size:21px;font-weight:900;text-align:right;padding:4px 4px 14px}
+.total span{color:var(--acc2)}
+.billImg{width:100%;border-radius:16px;display:block;margin-top:10px}
+.splitRow{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid #ffedd5}
+.splitRow:first-child{border-top:none}
+.ava{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:20px}
+.splitRow .who{flex:1;font-weight:800}
+.splitRow .amt{font-weight:900;color:var(--acc2)}
+.paid{flex:0 0 auto;min-height:46px;padding:8px 14px;border-radius:999px;background:#fee2e2;color:#991b1b;font-size:15px}
+.paid.yes{background:#bbf7d0;color:#14532d}
+.empty{text-align:center;color:var(--mut);padding:28px 10px;font-size:17px}
+.empty .em{font-size:56px;display:block;margin-bottom:8px}
+.hist{padding:14px 16px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:#292524;color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:9;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.hidden{display:none!important}
+.small{font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>🍻 Lên kèo Huế</h1>
+<div class="sub">Quán hợp gu · cả nhóm chọn · chia tiền gọn</div>
+<div class="demo">Bản demo</div>
+</div></header>
+
+<div class="wrap">
+<!-- QUÁN -->
+<section id="view-quan">
+<h2>Quán hợp gu ở Huế</h2>
+<div class="chips" id="guChips"></div>
+<div id="quanList"></div>
+</section>
+
+<!-- KÈO -->
+<section id="view-keo" class="hidden">
+<div id="keoHome">
+<h2>Kèo của nhóm</h2>
+<div id="keoActive"></div>
+<button class="btn" style="width:100%" onclick="showCreate()">＋ Lên kèo mới</button>
+<div id="createBox" class="card hidden" style="margin-top:16px"><div class="body">
+<label>Tên kèo</label><input id="kName" placeholder="VD: Tối thứ 7 quẩy nhẹ">
+<label>Ngày giờ</label><input id="kWhen" type="datetime-local">
+<label>Ai đi?</label><div class="mem" id="kMembers"></div>
+<div style="height:14px"></div>
+<button class="btn" style="width:100%" onclick="createKeo()">Tạo kèo 🍻</button>
+</div></div>
+</div>
+<div id="keoDetail" class="hidden"></div>
+</section>
+
+<!-- LỊCH SỬ -->
+<section id="view-hist" class="hidden">
+<h2>Kèo đã chốt</h2>
+<div id="histList"></div>
+</section>
+</div>
+
+<nav><div class="in">
+<button id="nav-quan" class="on" onclick="go('quan')"><span class="ic">🍜</span>Quán</button>
+<button id="nav-keo" onclick="go('keo')"><span class="ic">🍻</span>Lên kèo</button>
+<button id="nav-hist" onclick="go('hist')"><span class="ic">🧾</span>Lịch sử</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
+const MEMBERS=['Quang','Minh','Tuấn','Hải','Linh','Hương'];
+const AVAC=['#dc2626','#ea580c','#16a34a','#0284c7','#9333ea','#db2777'];
+const QUAN=[
+{id:1,name:'Bờ Sông Quán',gu:'Nhậu bình dân',area:'Ven sông Hương',price:150000,score:4.8,dish:'Cá lăng nướng · mực một nắng · bia hơi',em:'🐟',s:['🍺','🦑','🌶️'],g:'linear-gradient(130deg,#0ea5e9,#0369a1 60%,#f59e0b)'},
+{id:2,name:'Vỹ Dạ Xanh',gu:'Sân vườn',area:'Vỹ Dạ',price:180000,score:4.7,dish:'Gà thả vườn · lẩu gà lá é · rau vườn',em:'🍗',s:['🌿','🍲','🍺'],g:'linear-gradient(130deg,#22c55e,#15803d 60%,#eab308)'},
+{id:3,name:'Biển Nhớ',gu:'Hải sản',area:'An Cựu',price:250000,score:4.9,dish:'Tôm hùm baby · hàu nướng mỡ hành · ghẹ hấp',em:'🦐',s:['🦪','🦀','🍋'],g:'linear-gradient(130deg,#06b6d4,#155e75 60%,#fb923c)'},
+{id:4,name:'Lẩu Cua Đồng 89',gu:'Lẩu',area:'Phú Hội',price:160000,score:4.6,dish:'Lẩu cua đồng · bắp bò · chả cua Huế',em:'🍲',s:['🦀','🌶️','🥬'],g:'linear-gradient(130deg,#f97316,#b91c1c 65%,#7c2d12)'},
+{id:5,name:'Nướng Than Hồng',gu:'Nướng',area:'Trường An',price:200000,score:4.7,dish:'Ba chỉ nướng · sườn cay · bạch tuộc nướng',em:'🍖',s:['🔥','🐙','🍺'],g:'linear-gradient(130deg,#ef4444,#7f1d1d 60%,#f59e0b)'},
+{id:6,name:'Hương Ngự Quán',gu:'Món Huế',area:'Kim Long',price:170000,score:4.8,dish:'Bánh khoái · nem lụi · bún bò giò heo',em:'🍜',s:['🥟','🌶️','🍢'],g:'linear-gradient(130deg,#a855f7,#6b21a8 60%,#ec4899)'},
+{id:7,name:'Ốc Đêm Bến Ngự',gu:'Nhậu bình dân',area:'Bến Ngự',price:120000,score:4.5,dish:'Ốc hương xào bơ · càng ghẹ rang muối',em:'🐚',s:['🌙','🍺','🧄'],g:'linear-gradient(130deg,#312e81,#1e3a8a 60%,#f97316)'},
+{id:8,name:'Chòi Lá Thủy Biều',gu:'Sân vườn',area:'Thủy Biều',price:190000,score:4.6,dish:'Cá tràu um chuối · vả trộn tôm thịt',em:'🏡',s:['🐠','🍌','🌿'],g:'linear-gradient(130deg,#65a30d,#365314 60%,#facc15)'}
+];
+const MENU=[
+{id:1,name:'Lẩu cua đồng bắp bò',price:320000,em:'🍲',bg:'#ffedd5'},
+{id:2,name:'Cá lăng nướng muối ớt',price:260000,em:'🐟',bg:'#e0f2fe'},
+{id:3,name:'Mực một nắng nướng',price:220000,em:'🦑',bg:'#fce7f3'},
+{id:4,name:'Tôm sú hấp bia',price:280000,em:'🦐',bg:'#ffe4e6'},
+{id:5,name:'Hàu nướng mỡ hành (10 con)',price:180000,em:'🦪',bg:'#e0e7ff'},
+{id:6,name:'Ba chỉ nướng than',price:150000,em:'🍖',bg:'#fee2e2'},
+{id:7,name:'Gỏi vả tôm thịt',price:110000,em:'🥗',bg:'#dcfce7'},
+{id:8,name:'Nem lụi Huế (10 cây)',price:120000,em:'🍢',bg:'#fef9c3'},
+{id:9,name:'Bánh khoái tôm nhảy',price:90000,em:'🥟',bg:'#ffedd5'},
+{id:10,name:'Khoai tây chiên bơ tỏi',price:70000,em:'🍟',bg:'#fef3c7'},
+{id:11,name:'Bia Huda (lon)',price:18000,em:'🍺',bg:'#fef9c3'},
+{id:12,name:'Nước ngọt / trà đá',price:15000,em:'🥤',bg:'#cffafe'}
+];
+let S=JSON.parse(localStorage.getItem('lenkeo-v1')||'null')||{keos:[],hist:[
+{name:'Sinh nhật Minh',when:'20/12/2026',quan:'Biển Nhớ',total:1480000,people:6},
+{name:'Họp lớp mini',when:'13/12/2026',quan:'Vỹ Dạ Xanh',total:960000,people:5}]};
+let gu='Tất cả', curKeo=null, voter='Quang', pickMembers=new Set(MEMBERS);
+function save(){localStorage.setItem('lenkeo-v1',JSON.stringify(S))}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function go(v){['quan','keo','hist'].forEach(x=>{$('view-'+x).classList.toggle('hidden',x!==v);$('nav-'+x).classList.toggle('on',x===v)});window.scrollTo(0,0);if(v==='keo')renderKeoHome();if(v==='hist')renderHist()}
+
+/* QUÁN */
+function renderQuan(){
+ const gus=['Tất cả',...new Set(QUAN.map(q=>q.gu))];
+ $('guChips').innerHTML=gus.map(g=>`<button class="chip ${g===gu?'on':''}" onclick="gu='${g}';renderQuan()">${g}</button>`).join('');
+ $('quanList').innerHTML=QUAN.filter(q=>gu==='Tất cả'||q.gu===gu).map(q=>`
+ <div class="card"><div class="art" style="background:${q.g}">
+ <span class="s1">${q.s[0]}</span><span class="s2">${q.s[1]}</span><span class="s3">${q.s[2]}</span>
+ <span class="big">${q.em}</span><span class="badge">${q.gu} · ${q.area}</span><span class="score">★ ${q.score}</span></div>
+ <div class="body"><p class="name">${q.name}</p>
+ <p class="meta">📍 ${q.area}, Huế · khoảng ${fmt(q.price)}/người</p>
+ <p class="dish">⭐ ${q.dish}</p>
+ <button class="btn" style="width:100%" onclick="proposeFromQuan(${q.id})">Đề xuất quán này 🍻</button>
+ </div></div>`).join('');
+}
+function proposeFromQuan(qid){
+ go('keo');
+ if(!S.keos.length){showCreate();toast('Tạo kèo trước rồi đề xuất quán nhé');return}
+ openKeo(S.keos[0].id);addProposal(qid);
+}
+
+/* KÈO */
+function showCreate(){$('createBox').classList.remove('hidden');
+ $('kMembers').innerHTML=MEMBERS.map(m=>`<button class="${pickMembers.has(m)?'on':''}" onclick="togglePick('${m}')">${m}</button>`).join('');
+ const d=new Date(Date.now()+864e5);d.setHours(18,30,0,0);
+ $('kWhen').value=d.toISOString().slice(0,16);}
+function togglePick(m){pickMembers.has(m)?pickMembers.delete(m):pickMembers.add(m);showCreate()}
+function createKeo(){
+ const name=$('kName').value.trim()||'Kèo tối nay';
+ if(pickMembers.size<2){toast('Chọn ít nhất 2 người nhé');return}
+ const k={id:Date.now(),name,when:$('kWhen').value,members:[...pickMembers],props:[],chosen:null,menu:{},billTotal:0,billImg:'',paid:{},step:1};
+ S.keos.unshift(k);save();toast('Đã tạo kèo 🍻');openKeo(k.id);
+}
+function renderKeoHome(){
+ $('keoDetail').classList.add('hidden');$('keoHome').classList.remove('hidden');
+ $('keoActive').innerHTML=S.keos.length?S.keos.map(k=>`
+ <div class="card"><div class="body"><p class="name">🍻 ${k.name}</p>
+ <p class="meta">🕐 ${fmtWhen(k.when)} · ${k.members.length} người: ${k.members.join(', ')}</p>
+ <p class="meta">${k.chosen?'📍 '+quan(k.chosen).name:'🗳️ Đang đề xuất / bỏ phiếu quán'}</p>
+ <button class="btn" style="width:100%" onclick="openKeo(${k.id})">Vào kèo →</button></div></div>`).join('')
+ :'<div class="empty"><span class="em">🍻</span>Chưa có kèo nào. Lên kèo thôi!</div>';
+}
+function fmtWhen(w){if(!w)return'';const d=new Date(w);return d.toLocaleString('vi-VN',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function quan(id){return QUAN.find(q=>q.id===id)}
+function keo(){return S.keos.find(k=>k.id===curKeo)}
+function openKeo(id){curKeo=id;$('keoHome').classList.add('hidden');$('keoDetail').classList.remove('hidden');renderDetail();window.scrollTo(0,0)}
+function addProposal(qid){
+ const k=keo();if(!k)return;
+ if(k.props.some(p=>p.qid===qid)){toast('Quán này đã được đề xuất rồi');renderDetail();return}
+ k.props.push({qid,by:voter,votes:[]});save();toast(voter+' đề xuất '+quan(qid).name);renderDetail();
+}
+function vote(qid){
+ const k=keo();k.props.forEach(p=>p.votes=p.votes.filter(v=>v!==voter));
+ k.props.find(p=>p.qid===qid).votes.push(voter);save();renderDetail();
+}
+function chotQuan(){
+ const k=keo();if(!k.props.length){toast('Chưa có quán nào được đề xuất');return}
+ const win=[...k.props].sort((a,b)=>b.votes.length-a.votes.length)[0];
+ k.chosen=win.qid;k.step=2;save();toast('Chốt: '+quan(win.qid).name+' 🎉');renderDetail();
+}
+function setQty(mid,d){const k=keo();k.menu[mid]=Math.max(0,(k.menu[mid]||0)+d);if(!k.menu[mid])delete k.menu[mid];save();renderDetail()}
+function subtotal(k){return Object.entries(k.menu).reduce((s,[id,q])=>s+MENU.find(m=>m.id==id).price*q,0)}
+function onBillFile(inp){
+ const f=inp.files[0];if(!f)return;const r=new FileReader();
+ r.onload=e=>{keo().billImg=e.target.result;save();renderDetail();toast('Đã lưu ảnh bill 🧾')};
+ r.readAsDataURL(f);
+}
+function setBill(v){keo().billTotal=+v||0;save();renderSplit()}
+function togglePaid(m){const k=keo();k.paid[m]=!k.paid[m];save();renderSplit()}
+function splitAmt(k){const t=k.billTotal||subtotal(k);return t/k.members.length}
+function copySplit(){
+ const k=keo(),a=splitAmt(k);
+ const txt=`🍻 ${k.name} — ${k.chosen?quan(k.chosen).name:''}\nTổng bill: ${fmt(k.billTotal||subtotal(k))} · ${k.members.length} người\nMỗi người: ${fmt(a)}\n`+
+ k.members.map(m=>`${k.paid[m]?'✅':'⏳'} ${m}: ${fmt(a)}`).join('\n');
+ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Đã sao chép, dán vào nhóm chat nhé 📋')).catch(()=>toast(txt));
+}
+function finishKeo(){
+ const k=keo();
+ S.hist.unshift({name:k.name,when:new Date().toLocaleDateString('vi-VN'),quan:k.chosen?quan(k.chosen).name:'—',total:k.billTotal||subtotal(k),people:k.members.length});
+ S.keos=S.keos.filter(x=>x.id!==k.id);save();toast('Đã chốt kèo vào lịch sử 🎉');go('hist');
+}
+function renderDetail(){
+ const k=keo();if(!k)return;
+ const maxV=Math.max(1,...k.props.map(p=>p.votes.length));
+ let h=`<button class="btnGhost" onclick="renderKeoHome()">← Tất cả kèo</button>
+ <h2 style="margin-bottom:2px">🍻 ${k.name}</h2>
+ <p class="meta">🕐 ${fmtWhen(k.when)} · ${k.members.join(', ')}</p>
+ <div class="step">
+ <div class="${k.step===1?'on':'done'}">1 · Chọn quán</div>
+ <div class="${k.step===2?'on':k.step>2?'done':''}">2 · Chọn món</div>
+ <div class="${k.step===3?'on':''}">3 · Bill & chia tiền</div></div>`;
+ if(k.step===1){
+  h+=`<label>Tôi là</label><div class="mem">${k.members.map(m=>`<button class="${voter===m?'on':''}" onclick="voter='${m}';renderDetail()">${m}</button>`).join('')}</div>
+  <label>Đề xuất quán</label>
+  <div class="row"><select id="propSel">${QUAN.map(q=>`<option value="${q.id}">${q.em} ${q.name} — ${q.area}</option>`).join('')}</select>
+  <button class="btn2" style="flex:0 0 130px" onclick="addProposal(+document.getElementById('propSel').value)">Đề xuất</button></div>
+  <h2>Bỏ phiếu (${k.props.reduce((s,p)=>s+p.votes.length,0)}/${k.members.length})</h2>`;
+  h+=k.props.length?[...k.props].sort((a,b)=>b.votes.length-a.votes.length).map(p=>{const q=quan(p.qid);return `
+   <div class="card"><div class="art" style="background:${q.g};height:96px"><span class="big" style="font-size:56px">${q.em}</span>
+   <span class="badge">${q.gu} · ${q.area}</span><span class="score">${p.votes.length} phiếu</span></div>
+   <div class="prop"><p class="name" style="font-size:20px">${q.name}</p>
+   <p class="meta">${voter===p.by?'Bạn':p.by} đề xuất · khoảng ${fmt(q.price)}/người</p>
+   <div class="bar"><i style="width:${p.votes.length/maxV*100}%"></i></div>
+   <p class="voters">${p.votes.length?'🗳️ '+p.votes.join(', '):'Chưa có phiếu'}</p>
+   <button class="${p.votes.includes(voter)?'btnOk':'btn'}" style="width:100%" onclick="vote(${q.id})">${p.votes.includes(voter)?'✅ '+voter+' đã chọn quán này':'👍 '+voter+' chọn quán này'}</button>
+   </div></div>`}).join('')
+  :'<div class="empty"><span class="em">🗳️</span>Chưa ai đề xuất quán. Đề xuất đầu tiên đi!</div>';
+  h+=`<button class="btnOk" style="width:100%" onclick="chotQuan()">🎉 Chốt quán nhiều phiếu nhất</button>`;
+ }
+ if(k.step>=2){
+  const q=quan(k.chosen);
+  h+=`<div class="card"><div class="art" style="background:${q.g};height:110px"><span class="big" style="font-size:62px">${q.em}</span>
+  <span class="badge">📍 ${q.area}, Huế</span><span class="score">★ ${q.score}</span></div>
+  <div class="body"><p class="name">${q.name}</p><p class="dish">⭐ ${q.dish}</p></div></div>`;
+ }
+ if(k.step===2){
+  h+=`<h2>Chọn món</h2><div class="card">`+MENU.map(m=>`
+   <div class="menuItem"><div class="em" style="background:${m.bg}">${m.em}</div>
+   <div class="inf"><div class="nm">${m.name}</div><div class="pr">${fmt(m.price)}</div></div>
+   <div class="qty"><button onclick="setQty(${m.id},-1)">−</button><b>${k.menu[m.id]||0}</b><button onclick="setQty(${m.id},1)">＋</button></div></div>`).join('')+`</div>
+   <div class="total">Tạm tính: <span>${fmt(subtotal(k))}</span></div>
+   <div class="row"><button class="btnGhost" onclick="keo().step=1;save();renderDetail()">← Chọn lại quán</button>
+   <button class="btn" onclick="keo().step=3;if(!keo().billTotal)keo().billTotal=subtotal(keo());save();renderDetail()">Chụp bill & chia tiền →</button></div>`;
+ }
+ if(k.step===3){
+  h+=`<h2>Bill & chia tiền</h2>
+  <div class="card"><div class="body">
+  <label style="margin-top:0">📸 Chụp / tải ảnh hóa đơn</label>
+  <input type="file" accept="image/*" capture="environment" onchange="onBillFile(this)">
+  ${k.billImg?`<img class="billImg" src="${k.billImg}" alt="Ảnh bill">`:''}
+  <label>Tổng bill thực tế (đ)</label>
+  <input type="number" inputmode="numeric" value="${k.billTotal||subtotal(k)}" onchange="setBill(this.value)">
+  <p class="small">Tạm tính món đã chọn: ${fmt(subtotal(k))}</p>
+  </div></div>
+  <div id="splitBox"></div>
+  <div class="row" style="margin-top:14px"><button class="btnGhost" onclick="keo().step=2;save();renderDetail()">← Chọn món</button>
+  <button class="btn2" onclick="copySplit()">📋 Sao chép chia tiền</button></div>
+  <button class="btnOk" style="width:100%;margin-top:10px" onclick="finishKeo()">🎉 Hoàn tất kèo</button>`;
+ }
+ $('keoDetail').innerHTML=h;
+ if(k.step===3)renderSplit();
+}
+function renderSplit(){
+ const k=keo();if(!k||!$('splitBox'))return;const a=splitAmt(k);
+ $('splitBox').innerHTML=`<div class="card"><div class="body" style="padding-bottom:6px">
+ <p class="name">Mỗi người: <span style="color:var(--acc2)">${fmt(a)}</span></p>
+ <p class="meta">Tổng ${fmt(k.billTotal||subtotal(k))} ÷ ${k.members.length} người</p></div>`+
+ k.members.map((m,i)=>`<div class="splitRow"><div class="ava" style="background:${AVAC[MEMBERS.indexOf(m)%6]}">${m[0]}</div>
+ <div class="who">${m}</div><div class="amt">${fmt(a)}</div>
+ <button class="paid ${k.paid[m]?'yes':''}" onclick="togglePaid('${m}')">${k.paid[m]?'✅ Đã trả':'Chưa trả'}</button></div>`).join('')+`</div>`;
+}
+/* LỊCH SỬ */
+function renderHist(){
+ $('histList').innerHTML=S.hist.length?S.hist.map(x=>`
+ <div class="card"><div class="hist"><p class="name" style="font-size:20px">🍻 ${x.name}</p>
+ <p class="meta">📅 ${x.when} · 📍 ${x.quan} · ${x.people} người</p>
+ <p class="dish">🧾 Tổng bill <b>${fmt(x.total)}</b> · mỗi người <b>${fmt(x.total/x.people)}</b></p></div></div>`).join('')
+ :'<div class="empty"><span class="em">🧾</span>Chưa có kèo nào đã chốt.</div>';
+}
+renderQuan();
+</script>
+</body>
+</html>
